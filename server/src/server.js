@@ -6,7 +6,7 @@ import routes from './routes/index.js';
 import { errorHandler, notFound } from './middleware/errors.js';
 
 const app = express();
-
+// BE
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || '*' }));
 app.use(express.json());
 
