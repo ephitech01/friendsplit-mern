@@ -6,8 +6,18 @@ import routes from './routes/index.js';
 import { errorHandler, notFound } from './middleware/errors.js';
 
 const app = express();
-// BE
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || '*' }));
+
+const allowedOrigins = [
+  process.env.CLIENT_ORIGIN,
+  'https://jemawsplit.netlify.app',
+  'http://localhost:5173',
+  'http://localhost:3000',
+].filter(Boolean);
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true
+}));
 app.use(express.json());
 
 app.get('/api/health', (req, res) => {
