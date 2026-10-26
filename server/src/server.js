@@ -7,15 +7,8 @@ import { errorHandler, notFound } from './middleware/errors.js';
 
 const app = express();
 
-const allowedOrigins = [
-  process.env.CLIENT_ORIGIN,
-  'https://jemawsplit.netlify.app',
-  'http://localhost:5173',
-  'http://localhost:3000',
-].filter(Boolean);
-
 app.use(cors({
-  origin: allowedOrigins,
+  origin: '*',
   credentials: true
 }));
 app.use(express.json());
