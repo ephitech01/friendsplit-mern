@@ -269,6 +269,40 @@ a {
   margin-bottom: 12px;
 }
 
+.card-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-head-top h2 {
+  margin: 0;
+}
+
+.btn-copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-copy:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-copy svg {
+  flex-shrink: 0;
+}
+
 @media (max-width: 640px) {
   .card-head h2 {
     font-size: 1.2rem;
@@ -750,6 +784,28 @@ select:focus {
   .table th,
   .table td {
     padding: 12px 10px;
+  }
+  
+  /* Settle up table column widths on mobile */
+  .table th:nth-child(1),
+  .table td:nth-child(1) {
+    width: 30%;
+  }
+  
+  .table th:nth-child(2),
+  .table td:nth-child(2) {
+    width: 30%;
+  }
+  
+  .table th:nth-child(3),
+  .table td:nth-child(3) {
+    width: 20%;
+    text-align: right;
+  }
+  
+  .table th:nth-child(4),
+  .table td:nth-child(4) {
+    width: 20%;
   }
 }
 

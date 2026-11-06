@@ -1,6 +1,8 @@
 import { formatMoney } from '../utils/currency';
+import { useToast } from '../context/ToastContext';
 
 export default function SettleUp({ summary, currency, currentUserId, onToggleTransfer }) {
+  const { addToast } = useToast();
   if (!summary) {
     return null;
   }
@@ -14,10 +16,44 @@ export default function SettleUp({ summary, currency, currentUserId, onToggleTra
 
   const settledCount = summary.transfers.filter((transfer) => transfer.status === 'paid').length;
 
+  function handleCopyTransfers() {
+    const transferText = summary.transfers
+      .map((transfer) => {
+        const fromName = nameOf(transfer.from);
+        const toName = nameOf(transfer.to);
+        const amount = formatMoney(transfer.amount, currency);
+        const status = transfer.status === 'paid' ? '✓ paid' : 'pending';
+        return `${fromName} → ${toName}: ${amount} (${status})`;
+      })
+      .join('\n');
+
+    navigator.clipboard.writeText(transferText).then(() => {
+      addToast('Transfers copied to clipboard!', 'success');
+    }).catch(() => {
+      addToast('Failed to copy transfers', 'error');
+    });
+  }
+
   return (
     <section className="card">
       <div className="card-head">
-        <h2>Settle up</h2>
+        <div className="card-head-top">
+          <h2>Settle up</h2>
+          {summary.transfers.length > 0 && (
+            <button
+              type="button"
+              className="btn-copy"
+              onClick={handleCopyTransfers}
+              title="Copy transfers to clipboard"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy
+            </button>
+          )}
+        </div>
         <p className="card-sub">
           {summary.transfers.length === 0
             ? 'Nothing to transfer yet.'
